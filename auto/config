@@ -10,9 +10,10 @@ if ! command -v apt-ftparchive; then
     exit 1
 fi
 
-APP="$(basename "$(pwd)")"
+APP="${APP:-$(basename "$(pwd)")}"
 
-TURNKEY_VERSION="$(cat /etc/turnkey_version)"
+
+TURNKEY_VERSION="turnkey-core-19.0beta1-trixie-amd64"
 CODENAME="${CODENAME:-$(echo "$TURNKEY_VERSION" | cut -d'-' -f4)}"
 
 if [ -n "${APT_HTTP_PROXY}" ]; then
